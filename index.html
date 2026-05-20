@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>신현기 - 프로필</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Noto Sans KR & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            font-family: 'Noto Sans KR', 'Inter', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --color-bg: #0f0f0f;
+            --color-card: #1a1a1a;
+            --color-accent: #ff6b35;
+            --color-accent-light: #ff8555;
+            --color-white: #ffffff;
+            --color-text-light: #a0aec0;
+        }
+
+        body {
+            background-color: var(--color-bg);
+            color: var(--color-white);
+        }
+
+        /* Header */
+        header {
+            background-color: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            background-color: rgba(10, 10, 10, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Hero Section */
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.3) 0%, rgba(255, 107, 53, 0.1) 100%),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,107,53,0.05)" stroke-width="0.5"/></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-text {
+            animation: fadeInUp 0.8s ease forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+        }
+
+        .fade-in-element {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in-element.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Cards */
+        .expertise-card {
+            background: var(--color-card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .expertise-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 107, 53, 0.3);
+            box-shadow: 0 12px 30px rgba(255, 107, 53, 0.2);
+            background: rgba(255, 107, 53, 0.05);
+        }
+
+        .project-card {
+            background: var(--color-card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: rgba(255, 107, 53, 0.4);
+            box-shadow: 0 16px 40px rgba(255, 107, 53, 0.25);
+            background: rgba(255, 107, 53, 0.08);
+        }
+
+        .project-card:hover h3 {
+            color: var(--color-accent);
+        }
+
+        /* Button */
+        .btn-primary {
+            background: var(--color-accent);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            background: var(--color-accent-light);
+            box-shadow: 0 12px 30px rgba(255, 107, 53, 0.3);
+        }
+
+        /* Navigation Links */
+        nav a {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--color-accent);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after,
+        nav a.active::after {
+            width: 100%;
+        }
+
+        /* Form */
+        input, textarea {
+            background-color: var(--color-card);
+            border-color: rgba(255, 255, 255, 0.08);
+            color: var(--color-white);
+            transition: all 0.3s ease;
+        }
+
+        input:focus, textarea:focus {
+            background-color: rgba(255, 107, 53, 0.05);
+            border-color: var(--color-accent);
+            outline: none;
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: var(--color-text-light);
+        }
+    </style>
+</head>
+<body class="bg-dark text-white overflow-x-hidden">
+
+    <!-- Header / Navigation -->
+    <header id="header" class="sticky top-0 z-50 w-full">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <!-- Logo / Name -->
+                <div class="text-2xl md:text-4xl font-bold" style="color: var(--color-accent);">
+                    신현기
+                </div>
+
+                <!-- Navigation Menu (Desktop) -->
+                <nav class="hidden md:flex gap-12 items-center ml-auto">
+                    <a href="#about" class="nav-link text-sm transition hover:text-orange-400">소개</a>
+                    <a href="#expertise" class="nav-link text-sm transition hover:text-orange-400">전문분야</a>
+                    <a href="#skills" class="nav-link text-sm transition hover:text-orange-400">역량</a>
+                    <a href="#projects" class="nav-link text-sm transition hover:text-orange-400">프로젝트</a>
+                    <a href="#contact" class="nav-link text-sm transition hover:text-orange-400">연락처</a>
+                </nav>
+
+                <!-- Hamburger Button (Mobile) -->
+                <button id="menu-toggle" class="md:hidden flex flex-col gap-1.5 focus:outline-none">
+                    <span class="block w-6 h-0.5 bg-red-600 transition"></span>
+                    <span class="block w-6 h-0.5 bg-red-600 transition"></span>
+                    <span class="block w-6 h-0.5 bg-red-600 transition"></span>
+                </button>
+            </div>
+
+            <!-- Mobile Menu (Dropdown) -->
+            <nav id="mobile-menu" class="md:hidden hidden pb-4 border-t border-red-600/20">
+                <a href="#about" class="block py-2 text-sm hover:text-orange-400 transition">소개</a>
+                <a href="#expertise" class="block py-2 text-sm hover:text-orange-400 transition">전문분야</a>
+                <a href="#skills" class="block py-2 text-sm hover:text-orange-400 transition">역량</a>
+                <a href="#projects" class="block py-2 text-sm hover:text-orange-400 transition">프로젝트</a>
+                <a href="#contact" class="block py-2 text-sm hover:text-orange-400 transition">연락처</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-bg min-h-screen flex items-center justify-center relative overflow-hidden">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="hero-text" style="animation-delay: 0s;">
+                <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight">
+                    신현기
+                </h1>
+            </div>
+
+            <div class="hero-text flex flex-wrap gap-2 justify-center mb-8" style="animation-delay: 0.2s;">
+                <span class="px-3 py-1 border border-orange-500/50 rounded-full text-sm md:text-base">주식트레이더</span>
+                <span class="px-3 py-1 border border-orange-500/50 rounded-full text-sm md:text-base">NPL가치평가</span>
+                <span class="px-3 py-1 border border-orange-500/50 rounded-full text-sm md:text-base">숙박업</span>
+                <span class="px-3 py-1 border border-orange-500/50 rounded-full text-sm md:text-base">경영컨설팅</span>
+            </div>
+
+            <div class="hero-text" style="animation-delay: 0.4s;">
+                <button onclick="document.getElementById('about').scrollIntoView();" class="btn-primary px-8 py-3 rounded-lg font-semibold text-white hover:shadow-lg transition">
+                    더 알아보기
+                </button>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div class="hero-text absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce" style="animation-delay: 0.6s;">
+                <svg class="w-6 h-6 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 md:py-32" style="background-color: var(--color-bg);">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl md:text-5xl font-bold mb-12 text-center fade-in-element">소개</h2>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <!-- Profile Image Placeholder -->
+                <div class="fade-in-element flex justify-center">
+                    <div class="w-64 h-64 md:w-80 md:h-80 rounded-2xl flex items-center justify-center" style="background-color: var(--color-card); border: 1px solid rgba(255, 255, 255, 0.05); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);">
+                        <svg class="w-40 h-40" fill="currentColor" viewBox="0 0 24 24" style="color: var(--color-accent); opacity: 0.3;">
+                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- About Text -->
+                <div class="fade-in-element space-y-6">
+                    <p class="text-lg md:text-xl text-gray-300">
+                        <span class="font-semibold" style="color: var(--color-accent);">주식쟁이가 하는 부동산 이야기</span>
+                    </p>
+
+                    <p class="text-lg md:text-xl text-gray-300">
+                        <span class="font-semibold" style="color: var(--color-accent);">NPL을 통한 Deep Value 서칭</span>
+                    </p>
+
+                    <p class="text-lg md:text-xl text-gray-300">
+                        <span class="font-semibold" style="color: var(--color-accent);">숙박업을 통한 현금흐름 창출</span>
+                    </p>
+
+                    <p class="text-lg md:text-xl text-gray-300">
+                        <span class="font-semibold" style="color: var(--color-accent-light);">AI서비스 제작중</span>
+                    </p>
+
+                    <p class="text-base md:text-lg text-gray-400 pt-4">
+                        다양한 분야에서의 경험을 바탕으로 투자, 부동산, 관광숙박, 경영컨설팅 등 여러 영역에서 가치창출을 추구하고 있습니다.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Expertise Section -->
+    <section id="expertise" class="py-20 md:py-32">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl md:text-5xl font-bold mb-12 text-center fade-in-element">전문분야</h2>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Expertise Card 1 -->
+                <div class="expertise-card p-6 rounded-xl fade-in-element">
+                    <div class="text-4xl mb-4">📈</div>
+                    <h3 class="text-xl font-bold mb-2">주식트레이딩</h3>
+                    <p class="text-gray-400 text-sm">
+                        시장분석 및 투자전략을 통한 포트폴리오 수익극대화
+                    </p>
+                </div>
+
+                <!-- Expertise Card 2 -->
+                <div class="expertise-card p-6 rounded-xl fade-in-element">
+                    <div class="text-4xl mb-4">🏦</div>
+                    <h3 class="text-xl font-bold mb-2">NPL 가치평가</h3>
+                    <p class="text-gray-400 text-sm">
+                        NPL 자산의 Deep Value 발굴 및 수익화 전략
+                    </p>
+                </div>
+
+                <!-- Expertise Card 3 -->
+                <div class="expertise-card p-6 rounded-xl fade-in-element">
+                    <div class="text-4xl mb-4">🏨</div>
+                    <h3 class="text-xl font-bold mb-2">숙박업 운영</h3>
+                    <p class="text-gray-400 text-sm">
+                        안정적 현금흐름 창출과 숙박업 경영최적화
+                    </p>
+                </div>
+
+                <!-- Expertise Card 4 -->
+                <div class="expertise-card p-6 rounded-xl fade-in-element">
+                    <div class="text-4xl mb-4">💼</div>
+                    <h3 class="text-xl font-bold mb-2">경영컨설팅</h3>
+                    <p class="text-gray-400 text-sm">
+                        비즈니스 전략수립 및 조직최적화 컨설팅
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 md:py-32" style="background-color: var(--color-bg);">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl md:text-5xl font-bold mb-12 text-center fade-in-element">역량</h2>
+
+            <div class="fade-in-element max-w-3xl mx-auto">
+                <div class="mb-8">
+                    <h3 class="text-xl font-semibold mb-4" style="color: var(--color-accent);">기술 스택</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="px-4 py-2 border border-orange-500/30" style="background-color: rgba(255, 107, 53, 0.08) rounded-full text-sm">HTML</span>
+                        <span class="px-4 py-2 border border-orange-500/30" style="background-color: rgba(255, 107, 53, 0.08) rounded-full text-sm">CSS</span>
+                        <span class="px-4 py-2 border border-orange-500/30" style="background-color: rgba(255, 107, 53, 0.08) rounded-full text-sm">JavaScript</span>
+                        <span class="px-4 py-2 border border-orange-500/30" style="background-color: rgba(255, 107, 53, 0.08) rounded-full text-sm">Python</span>
+                        <span class="px-4 py-2 border border-orange-500/30" style="background-color: rgba(255, 107, 53, 0.08) rounded-full text-sm">Data Analysis</span>
+                        <span class="px-4 py-2 border border-orange-500/30" style="background-color: rgba(255, 107, 53, 0.08) rounded-full text-sm">AI/ML</span>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-semibold mb-4" style="color: var(--color-accent);">도메인 역량</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="px-4 py-2 border border-orange-500/30" style="background-color: rgba(255, 107, 53, 0.08) rounded-full text-sm">금융투자</span>
+                        <span class="px-4 py-2 border border-orange-500/30" style="background-color: rgba(255, 107, 53, 0.08) rounded-full text-sm">부동산평가</span>
+                        <span class="px-4 py-2 border border-orange-500/30" style="background-color: rgba(255, 107, 53, 0.08) rounded-full text-sm">비즈니스 전략</span>
+                        <span class="px-4 py-2 border border-orange-500/30" style="background-color: rgba(255, 107, 53, 0.08) rounded-full text-sm">프로젝트 관리</span>
+                        <span class="px-4 py-2 border border-orange-500/30" style="background-color: rgba(255, 107, 53, 0.08) rounded-full text-sm">리스크 분석</span>
+                        <span class="px-4 py-2 border border-orange-500/30" style="background-color: rgba(255, 107, 53, 0.08) rounded-full text-sm">조직개발</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 md:py-32">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl md:text-5xl font-bold mb-12 text-center fade-in-element">프로젝트</h2>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Project Card 1 -->
+                <div class="project-card p-6 rounded-xl fade-in-element">
+                    <div class="h-40 rounded-lg mb-4 flex items-center justify-center" style="background-color: rgba(255, 107, 53, 0.1);">
+                        <span class="text-4xl">🤖</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">AI 서비스 개발</h3>
+                    <p class="text-gray-400 text-sm mb-4">
+                        최신 AI 기술을 활용한 혁신적인 서비스 개발 중
+                    </p>
+                    <span class="text-xs px-2 py-1 rounded" style="background-color: rgba(255, 107, 53, 0.2); color: var(--color-accent);">진행중</span>
+                </div>
+
+                <!-- Project Card 2 -->
+                <div class="project-card p-6 rounded-xl fade-in-element">
+                    <div class="h-40 rounded-lg mb-4 flex items-center justify-center" style="background-color: rgba(255, 107, 53, 0.1);">
+                        <span class="text-4xl">📊</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">NPL 분석 도구</h3>
+                    <p class="text-gray-400 text-sm mb-4">
+                        NPL 자산가치평가 및 수익화 전략을 위한 분석 플랫폼
+                    </p>
+                    <span class="text-xs px-2 py-1 rounded" style="background-color: rgba(255, 107, 53, 0.2); color: var(--color-accent);">완료</span>
+                </div>
+
+                <!-- Project Card 3 -->
+                <div class="project-card p-6 rounded-xl fade-in-element">
+                    <div class="h-40 rounded-lg mb-4 flex items-center justify-center" style="background-color: rgba(255, 107, 53, 0.1);">
+                        <span class="text-4xl">🏨</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">숙박업 운영 시스템</h3>
+                    <p class="text-gray-400 text-sm mb-4">
+                        숙박업 경영효율화를 위한 통합 관리 시스템
+                    </p>
+                    <span class="text-xs px-2 py-1 rounded" style="background-color: rgba(255, 107, 53, 0.2); color: var(--color-accent);">운영중</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 md:py-32" style="background-color: var(--color-bg);">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl md:text-5xl font-bold mb-12 text-center fade-in-element">연락처</h2>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Contact Info -->
+                <div class="fade-in-element">
+                    <h3 class="text-2xl font-bold mb-6" style="color: var(--color-accent);">직접 연락하기</h3>
+
+                    <div class="space-y-4">
+                        <div>
+                            <p class="text-gray-400 text-sm mb-2">이메일</p>
+                            <a href="mailto:arkchurchministry@gmail.com" class="text-lg transition" style="color: var(--color-accent);">
+                                arkchurchministry@gmail.com
+                            </a>
+                        </div>
+
+                        <div class="pt-4">
+                            <p class="text-gray-400 text-sm mb-4">소셜 링크</p>
+                            <div class="flex gap-6">
+                                <a href="#" class="inline-flex items-center justify-center w-12 h-12 rounded-full border border-orange-500/30" style="background-color: transparent;" onmouseover="this.style.backgroundColor='rgba(255, 107, 53, 0.1)'" onmouseout="this.style.backgroundColor='transparent transition">
+                                    <span class="text-sm">GitHub</span>
+                                </a>
+                                <a href="#" class="inline-flex items-center justify-center w-12 h-12 rounded-full border border-orange-500/30" style="background-color: transparent;" onmouseover="this.style.backgroundColor='rgba(255, 107, 53, 0.1)'" onmouseout="this.style.backgroundColor='transparent transition">
+                                    <span class="text-sm">LinkedIn</span>
+                                </a>
+                                <a href="#" class="inline-flex items-center justify-center w-12 h-12 rounded-full border border-orange-500/30" style="background-color: transparent;" onmouseover="this.style.backgroundColor='rgba(255, 107, 53, 0.1)'" onmouseout="this.style.backgroundColor='transparent transition">
+                                    <span class="text-sm">Twitter</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="fade-in-element">
+                    <h3 class="text-2xl font-bold mb-6" style="color: var(--color-accent);">메시지 보내기</h3>
+
+                    <form id="contact-form" class="space-y-4">
+                        <div>
+                            <input
+                                type="text"
+                                placeholder="이름"
+                                class="w-full px-4 py-3 rounded-lg border focus:ring-2 ring-orange-500"
+                                required
+                            >
+                        </div>
+
+                        <div>
+                            <input
+                                type="email"
+                                placeholder="이메일"
+                                class="w-full px-4 py-3 rounded-lg border focus:ring-2 ring-orange-500"
+                                required
+                            >
+                        </div>
+
+                        <div>
+                            <textarea
+                                placeholder="메시지"
+                                rows="5"
+                                class="w-full px-4 py-3 rounded-lg border focus:ring-2 ring-orange-500 resize-none"
+                                required
+                            ></textarea>
+                        </div>
+
+                        <button
+                            type="submit"
+                            class="btn-primary w-full px-6 py-3 rounded-lg font-semibold text-white transition"
+                        >
+                            메시지 전송
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-16 border-t" style="background-color: rgba(15, 15, 15, 0.8); border-color: rgba(255, 107, 53, 0.1);">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-400">
+            <p>&copy; 2026 신현기. 모든 권리 보유.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
